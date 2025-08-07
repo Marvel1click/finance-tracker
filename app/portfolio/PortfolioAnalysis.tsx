@@ -64,14 +64,32 @@ const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#6B7280'
 
 export default function PortfolioAnalysis() {
   const [selectedTimeframe, setSelectedTimeframe] = useState('1M');
-  const [selectedHolding, setSelectedHolding] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [newPosition, setNewPosition] = useState({
+    symbol: '',
+    shares: '',
+    price: '',
+  });
 
   const totalValue = holdings.reduce((sum, holding) => sum + holding.value, 0);
   const totalDayChange = holdings.reduce((sum, holding) => sum + (holding.value * holding.change / 100), 0);
-  const totalDayChangePercent = (totalDayChange / totalValue) * 100;
+  const totalDayChangePercent = totalValue > 0 ? (totalDayChange / totalValue) * 100 : 0;
 
   const timeframes = ['1M', '3M', '6M', '1Y', '2Y', '5Y'];
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setNewPosition(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleAddPosition = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real app, you'd dispatch an action to add the position
+    // For this demo, we'll just log it and close the modal
+    console.log('Adding new position:', newPosition);
+    setShowAddModal(false);
+    setNewPosition({ symbol: '', shares: '', price: '' });
+  };
 
   return (
     <div className="space-y-6">
