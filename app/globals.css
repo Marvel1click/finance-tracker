@@ -4,6 +4,23 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --background: #05070a;
+    --background-soft: #080c11;
+    --surface: rgba(14, 19, 27, 0.88);
+    --surface-strong: rgba(18, 25, 35, 0.96);
+    --surface-muted: rgba(255, 255, 255, 0.055);
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text: #f6f1e8;
+    --text-muted: #aab5c2;
+    --blue: #2f73ff;
+    --blue-soft: rgba(47, 115, 255, 0.14);
+    --green: #66d978;
+    --amber: #f5ad3d;
+    --violet: #9d7cff;
+  }
+
   * {
     -webkit-tap-highlight-color: transparent;
   }
@@ -13,27 +30,99 @@
   }
   
   body {
+    background:
+      linear-gradient(180deg, rgba(8, 12, 17, 0.96), rgba(5, 7, 10, 1) 40%),
+      #05070a;
+    color: var(--text);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(47, 115, 255, 0.35);
+    color: #ffffff;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-offset: 4px;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-gray-800 border border-gray-700 rounded-lg shadow-sm;
+    @apply border border-white/10 bg-white/[0.055] shadow-[0_24px_70px_rgba(0,0,0,0.28)] backdrop-blur-xl;
   }
   
   .btn-primary {
-    @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer font-medium;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_35px_rgba(47,115,255,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_24px_45px_rgba(47,115,255,0.32)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300;
   }
   
   .btn-secondary {
-    @apply px-4 py-2 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors cursor-pointer font-medium;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.035] px-5 py-3 text-sm font-semibold text-slate-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.075] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300;
+  }
+
+  .surface-panel {
+    @apply border border-white/10 bg-[#0d131b]/85 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur-xl;
+  }
+
+  .surface-panel-strong {
+    @apply border border-white/10 bg-[#101823]/95 shadow-[0_28px_90px_rgba(0,0,0,0.38)] backdrop-blur-xl;
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .metric-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.055] p-4 shadow-[0_18px_48px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.075];
+  }
+
+  .nav-link {
+    @apply inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-300 transition-all duration-200 hover:bg-white/[0.06] hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply bg-blue-500/15 text-white ring-1 ring-blue-400/30;
+  }
+
+  .case-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.045] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.065];
   }
 }
 
 @layer utilities {
+  .finance-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: center top;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .animate-float-subtle {
+    animation: float-subtle 8s ease-in-out infinite;
+  }
+
+  .animate-scan {
+    animation: scan-line 5s ease-in-out infinite;
+  }
+
+  .animate-reveal {
+    animation: reveal-up 0.7s ease both;
+  }
+
   .will-change-transform {
     will-change: transform;
   }
@@ -53,5 +142,53 @@
   
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@keyframes float-subtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scan-line {
+  0%,
+  100% {
+    transform: translateX(-18%);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(18%);
+    opacity: 0.8;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

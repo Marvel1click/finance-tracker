@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const budgetData = [
   { category: 'Housing', budgeted: 3000, spent: 2800, remaining: 200 },
@@ -26,6 +26,11 @@ export default function BudgetTracker() {
     if (percentage >= 90) return 'bg-red-500';
     if (percentage >= 75) return 'bg-yellow-500';
     return 'bg-green-500';
+  };
+
+  const handleAddBudget = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setShowAddBudget(false);
   };
 
   return (
@@ -158,7 +163,7 @@ export default function BudgetTracker() {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl max-w-md w-full border border-gray-700">
             <h3 className="text-base sm:text-lg font-semibold text-white mb-4">Add New Budget</h3>
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleAddBudget}>
               <div>
                 <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1">Category</label>
                 <select 

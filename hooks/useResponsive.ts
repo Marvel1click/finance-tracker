@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { debounce } from '../utils/performance';
 
 interface BreakpointConfig {
@@ -19,8 +19,10 @@ const defaultBreakpoints: BreakpointConfig = {
   '2xl': 1536,
 };
 
-export function useResponsive(breakpoints: Partial<BreakpointConfig> = {}) {
-  const finalBreakpoints = { ...defaultBreakpoints, ...breakpoints };
+const emptyBreakpoints: Partial<BreakpointConfig> = {};
+
+export function useResponsive(breakpoints: Partial<BreakpointConfig> = emptyBreakpoints) {
+  const finalBreakpoints = useMemo(() => ({ ...defaultBreakpoints, ...breakpoints }), [breakpoints]);
   
   const [windowSize, setWindowSize] = useState({
     width: typeof window !== 'undefined' ? window.innerWidth : 1024,

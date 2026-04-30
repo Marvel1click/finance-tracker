@@ -24,20 +24,20 @@ export default function MobileBottomNav() {
   const activeTab = getActiveTab();
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 z-50">
-      <div className="grid grid-cols-4 h-16">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#05070a]/90 shadow-[0_-14px_40px_rgba(0,0,0,0.35)] backdrop-blur-2xl lg:hidden">
+      <div className="grid h-16 grid-cols-4 px-1">
         {navItems.map((item) => (
           <Link
             key={item.id}
             href={item.href}
-            className={`flex flex-col items-center justify-center space-y-1 transition-colors ${
+            className={`m-1 flex flex-col items-center justify-center gap-1 rounded-2xl text-[11px] font-semibold transition-all ${
               activeTab === item.id
-                ? 'text-blue-400 bg-gray-800'
-                : 'text-gray-400 hover:text-gray-300'
+                ? 'bg-blue-500/15 text-white ring-1 ring-blue-400/25'
+                : 'text-slate-500 hover:bg-white/[0.05] hover:text-slate-200'
             }`}
           >
-            <i className={`${item.icon} text-xl`}></i>
-            <span className="text-xs font-medium">{item.label}</span>
+            <i className={`${item.icon} text-lg`}></i>
+            <span>{item.label}</span>
           </Link>
         ))}
       </div>

@@ -1,145 +1,126 @@
-
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+
+const navItems = [
+  { id: 'dashboard', label: 'Dashboard', href: '/', icon: 'ri-dashboard-line' },
+  { id: 'budget', label: 'Budget', href: '/budget', icon: 'ri-pie-chart-line' },
+  { id: 'portfolio', label: 'Portfolio', href: '/portfolio', icon: 'ri-line-chart-line' },
+  { id: 'analytics', label: 'Analytics', href: '/analytics', icon: 'ri-brain-line' },
+];
 
 export default function Header() {
-  const [activeTab, setActiveTab] = useState('dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => {
-    if (pathname === '/') setActiveTab('dashboard');
-    else if (pathname === '/budget') setActiveTab('budget');
-    else if (pathname === '/portfolio') setActiveTab('portfolio');
-    else if (pathname === '/analytics') setActiveTab('analytics');
-  }, [pathname]);
-
-  const navItems = [
-    { id: 'dashboard', label: 'Dashboard', href: '/', icon: 'ri-dashboard-line' },
-    { id: 'budget', label: 'Budget Tracker', href: '/budget', icon: 'ri-pie-chart-line' },
-    { id: 'portfolio', label: 'Portfolio', href: '/portfolio', icon: 'ri-line-chart-line' },
-    { id: 'analytics', label: 'Analytics', href: '/analytics', icon: 'ri-brain-line' },
-  ];
-
-  const handleNavClick = (itemId: string) => {
-    setActiveTab(itemId);
-    setIsMobileMenuOpen(false);
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href);
   };
 
   return (
-    <header className="bg-gray-900 shadow-lg border-b border-gray-800 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center space-x-3 flex-shrink-0">
-            <Link href="/" className="flex items-center space-x-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-blue-600 rounded-lg">
-                <i className="ri-funds-line text-white text-lg sm:text-2xl"></i>
-              </div>
-              <span className="text-lg sm:text-xl font-bold text-white">FinanceTracker</span>
-            </Link>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex space-x-1 flex-1 justify-center max-w-2xl">
-            {navItems.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={`flex items-center space-x-2 px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === item.id
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'text-gray-300 hover:text-white hover:bg-gray-800'
-                }`}
-                onClick={() => handleNavClick(item.id)}
-              >
-                <i className={`${item.icon} text-lg`}></i>
-                <span className="hidden xl:inline">{item.label}</span>
-                <span className="xl:hidden">{item.label.split(' ')[0]}</span>
-              </Link>
-            ))}
-          </nav>
-          
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center space-x-2 lg:space-x-4 flex-shrink-0">
-            <button className="w-8 h-8 lg:w-10 lg:h-10 flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors cursor-pointer">
-              <i className="ri-search-line text-gray-300 text-base lg:text-lg"></i>
-            </button>
-            <button className="w-8 h-8 lg:w-10 lg:h-10 flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors cursor-pointer relative">
-              <i className="ri-notification-line text-gray-300 text-base lg:text-lg"></i>
-              <span className="absolute -top-1 -right-1 w-2 h-2 lg:w-3 lg:h-3 bg-red-500 rounded-full"></span>
-            </button>
-            <div className="hidden lg:flex items-center space-x-3">
-              <div className="text-right">
-                <p className="text-sm font-medium text-white">John Doe</p>
-                <p className="text-xs text-gray-400">Premium Member</p>
-              </div>
-              <button className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 transition-all cursor-pointer">
-                <i className="ri-user-line text-lg"></i>
-              </button>
-            </div>
-            <button className="lg:hidden w-8 h-8 flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white">
-              <i className="ri-user-line text-base"></i>
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden w-8 h-8 flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors cursor-pointer"
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070a]/82 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-2xl">
+      <div className="section-shell">
+        <div className="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+          <Link
+            href="/"
+            className="group flex min-w-0 items-center gap-3"
+            onClick={() => setIsMobileMenuOpen(false)}
           >
-            <i className={`${isMobileMenuOpen ? 'ri-close-line' : 'ri-menu-line'} text-gray-300 text-lg transition-transform duration-200`}></i>
-          </button>
-        </div>
+            <span className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-blue-300/20 bg-blue-500/15 text-blue-300 shadow-[0_16px_36px_rgba(47,115,255,0.18)]">
+              <span className="absolute inset-x-2 top-2 h-px bg-blue-200/45" />
+              <i className="ri-funds-line text-2xl transition-transform duration-300 group-hover:scale-110" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-base font-semibold tracking-[0.01em] text-white sm:text-lg">
+                FinanceTracker
+              </span>
+              <span className="hidden text-xs font-medium text-slate-500 sm:block">Financial intelligence dashboard</span>
+            </span>
+          </Link>
 
-        {/* Mobile Navigation */}
-        <div className={`lg:hidden transition-all duration-300 ease-in-out ${
-          isMobileMenuOpen 
-            ? 'max-h-96 opacity-100 mt-4' 
-            : 'max-h-0 opacity-0 overflow-hidden'
-        }`}>
-          <nav className="bg-gray-800 rounded-lg p-4 space-y-2">
+          <nav className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all cursor-pointer ${
-                  activeTab === item.id
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'text-gray-300 hover:text-white hover:bg-gray-700'
-                }`}
-                onClick={() => handleNavClick(item.id)}
+                className={`nav-link ${isActive(item.href) ? 'nav-link-active' : ''}`}
               >
-                <i className={`${item.icon} text-lg`}></i>
+                <i className={`${item.icon} text-base`} />
                 <span>{item.label}</span>
               </Link>
             ))}
-            
-            {/* Mobile Actions */}
-            <div className="md:hidden pt-4 border-t border-gray-700">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white">
-                    <i className="ri-user-line text-lg"></i>
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-white">John Doe</p>
-                    <p className="text-xs text-gray-400">Premium Member</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <button className="w-8 h-8 flex items-center justify-center rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors">
-                    <i className="ri-search-line text-gray-300 text-base"></i>
-                  </button>
-                  <button className="w-8 h-8 flex items-center justify-center rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors relative">
-                    <i className="ri-notification-line text-gray-300 text-base"></i>
-                    <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                  </button>
-                </div>
-              </div>
+            <Link href="/#case-study" className="nav-link">
+              <i className="ri-file-list-3-line text-base" />
+              <span>Case Study</span>
+            </Link>
+          </nav>
+
+          <div className="hidden items-center gap-2 md:flex">
+            <button
+              type="button"
+              aria-label="Search"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+            >
+              <i className="ri-search-line text-lg" />
+            </button>
+            <button
+              type="button"
+              aria-label="Notifications"
+              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+            >
+              <i className="ri-notification-3-line text-lg" />
+              <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_0_4px_rgba(245,173,61,0.16)]" />
+            </button>
+            <Link href="/#dashboard" className="btn-primary hidden h-10 px-4 py-0 text-xs xl:inline-flex">
+              <span>Client Demo</span>
+              <i className="ri-arrow-right-line text-base" />
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((current) => !current)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-200 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.09] md:hidden"
+          >
+            <i className={`${isMobileMenuOpen ? 'ri-close-line' : 'ri-menu-line'} text-xl`} />
+          </button>
+        </div>
+
+        <div
+          className={`grid transition-all duration-300 md:hidden ${
+            isMobileMenuOpen ? 'grid-rows-[1fr] pb-4 opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
+        >
+          <nav className="overflow-hidden">
+            <div className="space-y-2 rounded-2xl border border-white/10 bg-[#0d131b]/95 p-2 shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
+              {navItems.map((item) => (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-all ${
+                    isActive(item.href)
+                      ? 'bg-blue-500/15 text-white ring-1 ring-blue-400/25'
+                      : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                  }`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <i className={`${item.icon} text-lg`} />
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+              <Link
+                href="/#case-study"
+                className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-300 transition-all hover:bg-white/[0.06] hover:text-white"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <i className="ri-file-list-3-line text-lg" />
+                <span>Case Study</span>
+              </Link>
             </div>
           </nav>
         </div>

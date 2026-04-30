@@ -29,7 +29,7 @@ export default function Skeleton({
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className={`animate-pulse bg-gray-700 rounded ${height} ${width} ${className}`}
+          className={`animate-pulse rounded-xl bg-white/[0.07] ${height} ${width} ${className}`}
           style={{
             animationDelay: `${index * 0.1}s`,
             animationDuration: '1.5s'

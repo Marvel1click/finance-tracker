@@ -29,8 +29,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FinanceTracker - Financial Analytics Tool",
-  description: "Secure financial management application with budget tracking, investment portfolio analysis, and predictive analytics",
+  title: "FinanceTracker - Premium Personal Finance Dashboard",
+  description: "A polished finance analytics portfolio project for budgeting, portfolio tracking, predictive insights, and smarter financial decisions.",
   metadataBase: new URL('https://financetracker.com'),
   manifest: "/manifest.json",
 };
@@ -39,7 +39,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#1F2937",
+  themeColor: "#05070A",
 };
 
 export default function RootLayout({
@@ -51,15 +51,16 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning={true}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} antialiased bg-gray-900 min-h-screen overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} min-h-screen overflow-x-hidden bg-[#05070a] antialiased`}
       >
         <PerformanceMonitor>
           <Header />
-          <main className="bg-gray-900 min-h-screen pt-4 pb-20 lg:pb-8">
+          <main className="min-h-screen pb-20 lg:pb-10">
             {children}
           </main>
           <MobileBottomNav />

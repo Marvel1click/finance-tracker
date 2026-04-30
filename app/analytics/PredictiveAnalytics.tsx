@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, ComposedChart, Area, AreaChart } from 'recharts';
+import { Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ComposedChart, Area, AreaChart } from 'recharts';
 
 const forecastData = [
   { month: 'Jan', actual: 16800, predicted: 16800, savings: 2700 },
@@ -37,7 +37,6 @@ const spendingTrends = [
 ];
 
 export default function PredictiveAnalytics() {
-  const [selectedGoal, setSelectedGoal] = useState('retirement');
   const [showGoalModal, setShowGoalModal] = useState(false);
 
   const insights = [
@@ -261,7 +260,13 @@ export default function PredictiveAnalytics() {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-gray-800 p-6 rounded-lg shadow-xl max-w-md w-full mx-4 border border-gray-700">
             <h3 className="text-lg font-semibold text-white mb-4">Add Financial Goal</h3>
-            <form className="space-y-4">
+            <form
+              className="space-y-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                setShowGoalModal(false);
+              }}
+            >
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-1">Goal Name</label>
                 <input 

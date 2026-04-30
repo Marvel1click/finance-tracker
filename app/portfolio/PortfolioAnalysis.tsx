@@ -2,16 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area, BarChart, Bar } from 'recharts';
-
-const portfolioData = [
-  { date: '2024-01', value: 45000 },
-  { date: '2024-02', value: 47200 },
-  { date: '2024-03', value: 46800 },
-  { date: '2024-04', value: 49500 },
-  { date: '2024-05', value: 52300 },
-  { date: '2024-06', value: 54800 },
-];
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar } from 'recharts';
 
 const holdings = [
   { symbol: 'AAPL', name: 'Apple Inc.', shares: 50, price: 185.20, value: 9260, change: 2.15, allocation: 16.9 },
@@ -20,15 +11,6 @@ const holdings = [
   { symbol: 'AMZN', name: 'Amazon.com Inc.', shares: 30, price: 183.25, value: 5497, change: 0.95, allocation: 10.0 },
   { symbol: 'TSLA', name: 'Tesla Inc.', shares: 40, price: 245.60, value: 9824, change: -3.20, allocation: 17.9 },
   { symbol: 'NVDA', name: 'NVIDIA Corp.', shares: 15, price: 750.40, value: 11256, change: 4.85, allocation: 20.5 },
-];
-
-const allocationData = [
-  { name: 'Technology', value: 35.2, color: '#3B82F6' },
-  { name: 'Healthcare', value: 18.7, color: '#10B981' },
-  { name: 'Finance', value: 15.3, color: '#F59E0B' },
-  { name: 'Consumer Goods', value: 12.8, color: '#EF4444' },
-  { name: 'Energy', value: 8.5, color: '#8B5CF6' },
-  { name: 'Real Estate', value: 9.5, color: '#6B7280' },
 ];
 
 const performanceData = [
@@ -118,7 +100,7 @@ export default function PortfolioAnalysis() {
               <div className="w-8 h-8 flex items-center justify-center">
                 <i className="ri-arrow-up-line text-green-400 text-xl"></i>
               </div>
-              <span className="text-sm text-gray-400">Today's Gain</span>
+              <span className="text-sm text-gray-400">Today&apos;s Gain</span>
             </div>
             <p className="text-xl font-bold text-green-400">+${totalDayChange.toFixed(2)}</p>
             <p className="text-sm text-gray-400">+{totalDayChangePercent.toFixed(2)}%</p>
@@ -328,29 +310,38 @@ export default function PortfolioAnalysis() {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-gray-800 p-6 rounded-lg shadow-xl max-w-md w-full mx-4 border border-gray-700">
             <h3 className="text-lg font-semibold text-white mb-4">Add New Position</h3>
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleAddPosition}>
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-1">Symbol</label>
                 <input
+                  name="symbol"
                   type="text"
                   placeholder="e.g., AAPL"
+                  value={newPosition.symbol}
+                  onChange={handleInputChange}
                   className="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-white"
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-1">Shares</label>
                 <input
+                  name="shares"
                   type="number"
                   placeholder="Number of shares"
+                  value={newPosition.shares}
+                  onChange={handleInputChange}
                   className="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-white"
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-1">Price</label>
                 <input
+                  name="price"
                   type="number"
                   step="0.01"
                   placeholder="Purchase price"
+                  value={newPosition.price}
+                  onChange={handleInputChange}
                   className="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-white"
                 />
               </div>
