@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FinanceTracker">
-  <rect width="64" height="64" rx="16" fill="#05070a"/>
-  <path d="M16 44V20h10v24H16Zm14 0V12h10v32H30Zm14 0V28h10v16H44Z" fill="#2f73ff"/>
-  <path d="M16 48h38" stroke="#66d978" stroke-width="4" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Luma Ledger"><rect width="64" height="64" rx="18" fill="#29483f"/><path d="M17 45c2-17 11-26 31-30 0 20-9 29-25 27" fill="none" stroke="#f4e8d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 45c8-12 17-18 28-24" fill="none" stroke="#e9aa73" stroke-width="4" stroke-linecap="round"/></svg>

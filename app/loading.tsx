@@ -1,18 +1,3 @@
-import LoadingSpinner from '@/components/LoadingSpinner';
+import Icon from '@/components/Icon';
 
-export default function Loading() {
-  return (
-    <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center">
-      <div className="text-center">
-        <div className="mb-4">
-          <div className="w-16 h-16 flex items-center justify-center bg-blue-600 rounded-full mx-auto mb-4">
-            <i className="ri-funds-line text-white text-3xl"></i>
-          </div>
-          <LoadingSpinner size="lg" className="mx-auto" />
-        </div>
-        <h2 className="text-xl sm:text-2xl font-semibold text-white mb-2">Loading your financial data</h2>
-        <p className="text-gray-400 text-sm sm:text-base">Please wait while we prepare your dashboard...</p>
-      </div>
-    </div>
-  );
-}
+export default function Loading() { return <div className="grid min-h-[65vh] place-items-center px-4"><div className="text-center"><span className="mx-auto grid h-14 w-14 animate-pulse place-items-center rounded-2xl bg-[#29483f] text-white"><Icon name="leaf" className="h-6 w-6"/></span><h2 className="mt-5 text-xl font-bold">Opening your demo view</h2><p className="mt-2 text-sm text-[#78827d]">No accounts are being contacted.</p></div></div>; }

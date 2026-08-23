@@ -1,18 +1,6 @@
+import type { Metadata } from 'next';
+import PageIntro from '@/components/PageIntro';
+import PlanningClient from '@/components/PlanningClient';
 
-'use client';
-
-import PageShell from '@/components/PageShell';
-import PredictiveAnalytics from './PredictiveAnalytics';
-
-export default function AnalyticsPage() {
-  return (
-    <PageShell
-      title="Predictive finance insights built for proactive planning."
-      description="Forecast savings, identify risk signals, and show the next best actions with analytics that feel useful instead of abstract."
-      icon="ri-brain-line"
-      actionLabel="Add Goal"
-    >
-      <PredictiveAnalytics />
-    </PageShell>
-  );
-}
+export const metadata: Metadata = { title: 'Planning space', description: 'Try fictional goals and what-if planning in the browser-only Luma Ledger demo.' };
+export default function AnalyticsPage() { return <><PageIntro eyebrow="Planning · illustrative data" title="Try a possibility, without predicting the future." description="Adjust a fictional monthly contribution, add a goal and explore gentle planning prompts. Nothing here is advice or a financial forecast." aside={<div className="rounded-2xl border border-[#d5d8d0] bg-white/70 px-5 py-4"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#78827d]">Planning horizon</p><p className="mt-1 text-2xl font-bold">12 months</p></div>} /><PlanningClient /></>; }

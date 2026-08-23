@@ -1,71 +1,27 @@
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+import Header from '@/components/Header';
+import MobileBottomNav from '@/components/MobileBottomNav';
+import DemoNotice from '@/components/DemoNotice';
+import Footer from '@/components/Footer';
 
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pacifico } from "next/font/google";
-import "./globals.css";
-import Header from "@/components/Header";
-import MobileBottomNav from "@/components/MobileBottomNav";
-import PerformanceMonitor from "@/components/PerformanceMonitor";
-
-const pacifico = Pacifico({
-  weight: '400',
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-pacifico',
-  preload: true,
-})
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: 'swap',
-  preload: true,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: 'swap',
-  preload: true,
-});
+const geist = Geist({ variable: '--font-sans', subsets: ['latin'], display: 'swap' });
+const mono = Geist_Mono({ variable: '--font-mono', subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
-  title: "FinanceTracker - Premium Personal Finance Dashboard",
-  description: "A polished finance analytics portfolio project for budgeting, portfolio tracking, predictive insights, and smarter financial decisions.",
-  metadataBase: new URL('https://financetracker.com'),
-  manifest: "/manifest.json",
+  metadataBase: new URL('https://finance-tracker-4ih4.onrender.com'),
+  title: { default: 'Luma Ledger — A calmer money view', template: '%s | Luma Ledger' },
+  description: 'A browser-only budgeting companion demo for reviewing spending, goals, cash flow and an illustrative investment snapshot.',
+  applicationName: 'Luma Ledger',
+  manifest: '/manifest.json',
+  icons: { icon: '/favicon.svg' },
+  openGraph: { title: 'Luma Ledger — A calmer money view', description: 'Explore a fictional, browser-only budgeting companion demo.', url: '/', siteName: 'Luma Ledger', images: [{ url: '/images/luma-ledger-hero-2026.png', width: 1800, height: 1200, alt: 'Abstract layered artwork in sage and warm amber' }], type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'Luma Ledger — A calmer money view', description: 'A fictional browser-only budgeting companion demo.', images: ['/images/luma-ledger-hero-2026.png'] },
 };
 
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 5,
-  themeColor: "#05070A",
-};
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#29483f', colorScheme: 'light' };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning={true}>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-        <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} min-h-screen overflow-x-hidden bg-[#05070a] antialiased`}
-      >
-        <PerformanceMonitor>
-          <Header />
-          <main className="min-h-screen pb-20 lg:pb-10">
-            {children}
-          </main>
-          <MobileBottomNav />
-        </PerformanceMonitor>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en" data-scroll-behavior="smooth"><body className={`${geist.variable} ${mono.variable} min-h-screen overflow-x-hidden`}><DemoNotice /><Header /><main className="min-h-[70vh]">{children}</main><Footer /><MobileBottomNav /></body></html>;
 }
