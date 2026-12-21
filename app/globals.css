@@ -4,7 +4,7 @@
 
 :root {
   --ink: #151a18;
-  --muted: #66706b;
+  --muted: #535d58;
   --paper: #f6f4ee;
   --panel: #fffefa;
   --line: #dddcd3;
@@ -36,11 +36,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .shell { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10; }
   .panel { @apply rounded-[1.5rem] border border-[#dddcd3] bg-[#fffefa] shadow-[0_16px_45px_rgba(31,42,37,.06)]; }
   .panel-soft { @apply rounded-[1.5rem] border border-[#e6e4dc] bg-white/60; }
-  .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.18em] text-[#61736d]; }
+  .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.18em] text-[#535d58]; }
   .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#29483f] px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#203a33] disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#d4d4ca] bg-[#fffefa] px-5 py-2.5 text-sm font-semibold text-[#28322e] transition hover:-translate-y-0.5 hover:border-[#aeb9b3] hover:bg-white; }
-  .field { @apply mt-1.5 min-h-11 w-full rounded-xl border border-[#d4d4ca] bg-white px-3.5 py-2.5 text-sm text-[#202824] placeholder:text-[#5f6a65] focus:border-[#628377] focus:outline-none focus:ring-4 focus:ring-[#dcebe2]; }
-  .nav-link { @apply rounded-full px-4 py-2 text-sm font-semibold text-[#65706b] transition hover:bg-white hover:text-[#22332d]; }
+  .field { @apply mt-1.5 min-h-11 w-full rounded-xl border border-[#d4d4ca] bg-white px-3.5 py-2.5 text-sm text-[#202824] placeholder:text-[#535d58] focus:border-[#628377] focus:outline-none focus:ring-4 focus:ring-[#dcebe2]; }
+  .nav-link { @apply rounded-full px-4 py-2 text-sm font-semibold text-[#535d58] transition hover:bg-white hover:text-[#22332d]; }
   .nav-link-active { @apply bg-white text-[#29483f] shadow-sm ring-1 ring-[#dcddd6]; }
 }
 

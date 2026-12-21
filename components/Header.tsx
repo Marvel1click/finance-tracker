@@ -34,7 +34,7 @@ export default function Header() {
       <div className="shell flex min-h-[72px] items-center justify-between gap-4">
         <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-lg" aria-label="Luma Ledger overview">
           <span className="grid h-10 w-10 place-items-center rounded-[14px] bg-[#29483f] text-white shadow-sm"><Icon name="leaf" className="h-5 w-5" /></span>
-          <span><span className="block text-[17px] font-bold tracking-[-0.025em]">Luma Ledger</span><span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5f6a65]">A calmer money view</span></span>
+          <span><span className="block text-[17px] font-bold tracking-[-0.025em]">Luma Ledger</span><span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#535d58]">A calmer money view</span></span>
         </Link>
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 rounded-full border border-[#deded5] bg-white/60 p-1 lg:flex">
           {navItems.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href) ? 'page' : undefined} className={`nav-link ${active(item.href) ? 'nav-link-active' : ''}`}>{item.label}</Link>)}
@@ -45,7 +45,7 @@ export default function Header() {
         </div>
       </div>
       <div id="mobile-menu" className={`shell grid overflow-hidden transition-[grid-template-rows,opacity] lg:hidden ${open ? 'grid-rows-[1fr] pb-4 opacity-100' : 'invisible grid-rows-[0fr] opacity-0'}`}>
-        <nav aria-label="Mobile navigation" className="min-h-0 overflow-hidden"><div className="grid gap-1 rounded-2xl border border-[#deded5] bg-[#fffefa] p-2 shadow-lg">{navItems.map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold ${active(item.href) ? 'bg-[#e4eee8] text-[#29483f]' : 'text-[#65706b]'}`}><Icon name={item.icon} className="h-[18px] w-[18px]" />{item.label}</Link>)}</div></nav>
+        <nav aria-label="Mobile navigation" className="min-h-0 overflow-hidden"><div className="grid gap-1 rounded-2xl border border-[#deded5] bg-[#fffefa] p-2 shadow-lg">{navItems.map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold ${active(item.href) ? 'bg-[#e4eee8] text-[#29483f]' : 'text-[#535d58]'}`}><Icon name={item.icon} className="h-[18px] w-[18px]" />{item.label}</Link>)}</div></nav>
       </div>
     </header>
   );
