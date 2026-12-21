@@ -21,14 +21,14 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 button, input, select, textarea { font: inherit; }
 button, a, input, select, textarea { outline-offset: 3px; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid rgba(66, 101, 90, .35);
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #b86a2a;
 }
 ::selection { background: #c9dfd2; color: #17362e; }
 
@@ -39,7 +39,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.18em] text-[#61736d]; }
   .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#29483f] px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#203a33] disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#d4d4ca] bg-[#fffefa] px-5 py-2.5 text-sm font-semibold text-[#28322e] transition hover:-translate-y-0.5 hover:border-[#aeb9b3] hover:bg-white; }
-  .field { @apply mt-1.5 min-h-11 w-full rounded-xl border border-[#d4d4ca] bg-white px-3.5 py-2.5 text-sm text-[#202824] placeholder:text-[#8c948f] focus:border-[#628377] focus:outline-none focus:ring-4 focus:ring-[#dcebe2]; }
+  .field { @apply mt-1.5 min-h-11 w-full rounded-xl border border-[#d4d4ca] bg-white px-3.5 py-2.5 text-sm text-[#202824] placeholder:text-[#5f6a65] focus:border-[#628377] focus:outline-none focus:ring-4 focus:ring-[#dcebe2]; }
   .nav-link { @apply rounded-full px-4 py-2 text-sm font-semibold text-[#65706b] transition hover:bg-white hover:text-[#22332d]; }
   .nav-link-active { @apply bg-white text-[#29483f] shadow-sm ring-1 ring-[#dcddd6]; }
 }

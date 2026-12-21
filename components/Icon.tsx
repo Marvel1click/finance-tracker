@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 
-export type IconName = 'home' | 'wallet' | 'chart' | 'spark' | 'plus' | 'arrow' | 'calendar' | 'filter' | 'close' | 'menu' | 'check' | 'target' | 'receipt' | 'leaf' | 'search' | 'bell';
+export type IconName = 'home' | 'wallet' | 'chart' | 'spark' | 'plus' | 'arrow' | 'calendar' | 'filter' | 'close' | 'menu' | 'check' | 'target' | 'receipt' | 'leaf' | 'search';
 
 const paths: Record<IconName, React.ReactNode> = {
   home: <><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5"/></>,
@@ -18,7 +18,6 @@ const paths: Record<IconName, React.ReactNode> = {
   receipt: <><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z"/><path d="M8 8h8M8 12h8"/></>,
   leaf: <><path d="M5 20c1-8 5-13 14-16 1 9-3 14-10 14"/><path d="M5 20c3-5 7-8 12-11"/></>,
   search: <><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></>,
-  bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></>,
 };
 
 export default function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) {
